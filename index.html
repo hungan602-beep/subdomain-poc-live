@@ -1,184 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stealth API Gateway | Authorized Research</title>
-    <style>
-        :root {
-            --bg: #030712;
-            --card-bg: rgba(17, 24, 39, 0.7);
-            --primary: #38bdf8;
-            --secondary: #818cf8;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-            --glow: rgba(56, 189, 248, 0.15);
-        }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="A simple guide to passive investing — low effort, long-term wealth building with index funds." />
+    <title>The Simple Case for Passive Investing | Zeon</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #f9f9f7;
+            color: #1a1a1a;
+            line-height: 1.75;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 18px 24px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            overflow: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.05) 0%, transparent 40%);
+            justify-content: space-between;
         }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            padding: 2rem;
-            max-width: 600px;
-            width: 90%;
-            animation: fadeIn 1.2s ease-out;
+        .logo {
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            text-decoration: none;
         }
 
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 3rem 2rem;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            position: relative;
-            overflow: hidden;
+        .logo span {
+            color: #2563eb;
         }
 
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(circle at top right, var(--glow), transparent 70%);
-            pointer-events: none;
+        nav a {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #475569;
+            text-decoration: none;
+            margin-left: 24px;
         }
 
-        .badge {
+        nav a:hover {
+            color: #0f172a;
+        }
+
+        .hero {
+            max-width: 720px;
+            margin: 60px auto 0;
+            padding: 0 24px;
+        }
+
+        .tag {
             display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 9999px;
-            color: var(--primary);
-            font-size: 0.75rem;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.05em;
-            margin-bottom: 2rem;
+            color: #2563eb;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
 
         h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, var(--text-main), #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
+            font-size: clamp(28px, 5vw, 42px);
+            line-height: 1.2;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: normal;
         }
 
-        .domain-tag {
-            font-family: 'JetBrains Mono', monospace;
-            display: inline-block;
-            padding: 0.4rem 1.2rem;
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--secondary);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        p {
-            color: var(--text-muted);
+        .subtitle {
+            font-size: 18px;
+            color: #475569;
+            font-family: Arial, sans-serif;
+            margin-bottom: 32px;
             line-height: 1.6;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
         }
 
-        .status-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 2rem;
+        .meta {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 14px 0;
+            margin-bottom: 40px;
         }
 
-        .status-item {
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 16px;
-            border: 1px solid var(--border);
+        article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
         }
 
-        .status-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 0.3rem;
+        article p {
+            font-size: 17px;
+            margin-bottom: 24px;
+            color: #1e293b;
         }
 
-        .status-value {
-            font-size: 1rem;
+        article h2 {
+            font-size: 22px;
+            color: #0f172a;
+            margin: 40px 0 16px;
+            font-weight: normal;
+        }
+
+        .callout {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px 24px;
+            margin: 32px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout p {
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        .cta-block {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 40px 36px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        .cta-block h3 {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .cta-block p {
+            color: #94a3b8;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
             font-weight: 600;
-            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .cta-btn:hover {
+            background: #1d4ed8;
         }
 
-        .glow-orb {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: var(--primary);
-            filter: blur(120px);
-            opacity: 0.1;
-            z-index: 0;
-            border-radius: 50%;
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #e5e5e5;
+            padding: 32px 24px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #94a3b8;
         }
 
-        .orb-1 { top: -100px; right: -100px; }
-        .orb-2 { bottom: -100px; left: -100px; }
+        footer a {
+            color: #94a3b8;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+
+            .hero,
+            article {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .cta-block {
+                padding: 28px 20px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    
-    <div class="container">
-        <div class="glass-card">
-            <span class="badge">Security Research Node</span>
-            <h1>Node Claimed</h1>
-            <div class="domain-tag" id="domain-name">PENDING</div>
-            <p>This subdomain has been successfully verified and claimed as part of an authorized domain takeover research project.</p>
-            
-            <div class="status-grid">
-                <div class="status-item">
-                    <div class="status-label">Network Status</div>
-                    <div class="status-value">Active & Secure</div>
-                </div>
-                <div class="status-item">
-                    <div class="status-label">Access Origin</div>
-                    <div class="status-value">Verified</div>
-                </div>
-            </div>
+
+    <header>
+        <a class="logo" href="/">Zeon<span>.</span></a>
+        <nav>
+            <a href="#">Investing</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <span class="tag">Personal Finance</span>
+        <h1>The Simple Case for Passive Investing</h1>
+        <p class="subtitle">
+            Why doing less with your money often leads to more — and how to get started
+            without needing to become an expert.
+        </p>
+        <div class="meta">
+            Published March 2026 &nbsp;&middot;&nbsp; 4 min read
         </div>
     </div>
 
-    <script>
-        // Auto-detect domain for display
-        document.getElementById('domain-name').textContent = window.location.hostname || 'RESEARCH_TARGET';
-    </script>
+    <article>
+
+        <p>
+            There is a version of investing that involves watching markets daily, reading
+            quarterly reports, and making frequent decisions based on news cycles. Most
+            people who do this underperform the market. The version that consistently
+            outperforms it involves almost no activity at all.
+        </p>
+
+        <p>
+            Passive investing — putting money into low-cost index funds and leaving it
+            there — has outperformed the majority of actively managed funds over every
+            meaningful time horizon. This is not a controversial finding. It is the
+            consensus view of financial economists, and the data behind it spans decades.
+        </p>
+
+        <h2>Why fees matter more than you think</h2>
+
+        <p>
+            A 1% annual management fee sounds negligible. Over 30 years, on a $50,000
+            portfolio growing at 7% annually, that fee costs you over $120,000 in lost
+            compounding. Index funds from providers like Vanguard or Fidelity charge as
+            little as 0.03% — a difference that compounds enormously over time.
+        </p>
+
+        <div class="callout">
+            <p>
+                "The stock market is a device for transferring money from the impatient
+                to the patient." — Warren Buffett
+            </p>
+        </div>
+
+        <h2>The three-fund setup most people use</h2>
+
+        <p>
+            A simple, proven approach is the three-fund portfolio: a US total market
+            index fund, an international index fund, and a bond fund. The allocation
+            between them shifts as you age — more bonds as you approach retirement,
+            more equities when you have time on your side.
+        </p>
+
+        <p>
+            You automate monthly contributions, rebalance once a year, and otherwise
+            leave it alone. The people who come out ahead are almost always the ones
+            who do not react to short-term volatility.
+        </p>
+
+        <h2>Getting started</h2>
+
+        <p>
+            The starting amount matters far less than the habit. $100 a month invested
+            consistently from age 25 grows to over $350,000 by retirement at historical
+            average returns. The math is not complicated — the hard part is simply
+            beginning and not stopping.
+        </p>
+
+        <div class="cta-block">
+            <h3>Ready to take the next step?</h3>
+            <p>
+                Explore tools, guides, and resources to help you build a simple,
+                long-term investment strategy.
+            </p>
+            <!-- Replace href with your actual website URL -->
+            <a class="cta-btn" href="https://YOUR-ACTUAL-WEBSITE.COM" target="_blank" rel="noopener">
+                Explore the Full Guide &rarr;
+            </a>
+        </div>
+
+        <p>
+            Passive investing is not exciting. It is not a story you tell at dinner.
+            But over a 20- or 30-year horizon, it is one of the most reliable ways
+            most people have to build real wealth without requiring expertise,
+            constant attention, or luck.
+        </p>
+
+    </article>
+
+    <footer>
+        <p>
+            &copy; 2026 Zeon &nbsp;&middot;&nbsp;
+            <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp;
+            <a href="#">Unsubscribe</a> &nbsp;&middot;&nbsp;
+            New York, NY
+        </p>
+    </footer>
+
 </body>
+
 </html>
